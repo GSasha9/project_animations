@@ -9,7 +9,6 @@
     "max-nesting-depth": 3,
     "no-descending-specificity": null,
     "selector-max-id": 0,
-    "declaration-no-important": true,
     "alpha-value-notation": "number",
     "color-function-notation": "modern",
     "length-zero-no-unit": true,
