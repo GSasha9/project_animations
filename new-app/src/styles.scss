@@ -1,10 +1,14 @@
 @use './styles/reset';
-@use './styles/_colors.scss' as *;
-@use './styles/_typography.scss' as *;
+@use './styles/colors.scss' as *;
+@use './styles/typography.scss' as *;
 
 body {
   font-family: $font-family-base;
   background-color: $color-background-dark;
+}
+
+body.header-menu-open {
+  overflow: hidden;
 }
 
 .app-btn {

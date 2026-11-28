@@ -28,4 +28,16 @@ describe('Header', () => {
     expect(compiled.querySelectorAll('nav a').length).toBe(4);
     expect(compiled.querySelector('nav a')?.textContent).toContain('Home');
   });
+
+  it('should lock page scroll while the mobile menu is open', () => {
+    document.body.classList.remove('header-menu-open');
+
+    component.openMenu();
+
+    expect(document.body.classList.contains('header-menu-open')).toBe(true);
+
+    component.closeMenu();
+
+    expect(document.body.classList.contains('header-menu-open')).toBe(false);
+  });
 });
