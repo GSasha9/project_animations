@@ -28,14 +28,19 @@
     </div>
 
     <div class="hero-art" aria-hidden="true" [style.--shadow-expansion]="shadowExpansion + '%'">
-      <div class="hero-donuts" [style.--scroll-rotation]="scrollRotation + 'deg'"></div>
+      <img
+        class="hero-donuts"
+        src="images/donuts.png"
+        alt=""
+        [style.--scroll-rotation]="scrollRotation + 'deg'"
+      />
     </div>
   </div>
 
   <div class="scroll-cue" aria-hidden="true">
-    <span></span>
-    <span></span>
-    <span></span>
-    <span></span>
+    <span><img src="images/arrow.png" alt="" /></span>
+    <span><img src="images/arrow.png" alt="" /></span>
+    <span><img src="images/arrow.png" alt="" /></span>
+    <span><img src="images/arrow.png" alt="" /></span>
   </div>
 </section>

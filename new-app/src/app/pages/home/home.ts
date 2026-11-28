@@ -6,7 +6,6 @@ import { Hero } from '../../components/hero/hero';
   selector: 'app-home',
   standalone: true,
   imports: [Header, Hero],
-  templateUrl: './home.html',
-  styleUrl: './home.scss',
+  templateUrl: './home.html'
 })
 export class HomeComponent {}
