@@ -28,14 +28,20 @@
 .topbar.is-scrolled {
   position: fixed;
   z-index: 20;
-  top: 0.75rem;
   left: 50%;
+  top: 0.75rem;
   width: calc(100% - 10rem);
   max-width: 75rem;
   margin-left: 0;
   padding: 1rem 1.5rem;
   border-radius: 999px;
   transform: translateX(-50%);
+  transition:
+    top 0.35s ease,
+    border-radius 0.35s ease,
+    width 0.35s ease,
+    padding 0.35s ease,
+    box-shadow 0.35s ease;
 }
 
 .topbar.is-scrolled .logo {
@@ -68,6 +74,30 @@
 
 .logo-link {
   text-decoration: none;
+}
+
+.logo-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.header-scroll-hint {
+  top: calc(70% + 0.5rem);
+  right: calc(35% + 0.5rem);
+}
+
+.menu-toggle-wrap {
+  display: none;
+  position: relative;
+  align-items: center;
+  margin-left: auto;
+}
+
+.header-menu-hint {
+  display: none;
+  top: calc(75% + 0.5rem);
+  right: calc(10% + 0.5rem);
 }
 
 .logo {
@@ -189,7 +219,7 @@
     box-shadow: -0.5rem 0 1.5rem rgb(0 0 0 / 0.12);
     margin-left: 0;
     padding: 1rem 1.25rem 1rem 2rem;
-    z-index: 10;
+    z-index: 1200;
   }
 
   .main-nav.is-open {
@@ -220,8 +250,15 @@
 
   .menu-toggle {
     display: flex;
-    margin-left: auto;
     z-index: 2;
+  }
+
+  .menu-toggle-wrap {
+    display: flex;
+  }
+
+  .header-menu-hint {
+    display: block;
   }
 
   .close-menu {
@@ -245,7 +282,7 @@
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.5s ease;
-    z-index: 9;
+    z-index: 1190;
   }
 
   .mobile-menu-overlay.is-visible {
