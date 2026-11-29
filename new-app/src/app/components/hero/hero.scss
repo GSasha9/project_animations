@@ -4,7 +4,7 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 2rem;
   min-height: 100vh;
   padding: 6rem 2rem;
   background-color: $color-background-dark;
@@ -34,6 +34,16 @@
 .hero-donuts-hint {
   top: 18%;
   right: 12%;
+}
+
+.scroll-cue-wrap {
+  position: relative;
+  align-self: center;
+}
+
+.hero-scroll-hint {
+  top: 0.75rem;
+  right: -1.4rem;
 }
 
 .hero-title {
@@ -85,17 +95,27 @@
   list-style: none;
 }
 
-.social-icon-placeholder {
+.social-icon {
   display: block;
   width: 2rem;
   height: 2rem;
+  transition: fill 0.3s ease;
+}
 
-  img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-  }
+.social-links li {
+  cursor: pointer;
+}
+
+.social-icon-facebook:hover {
+  fill: #1877f2;
+}
+
+.social-icon-instagram:hover {
+  fill: #d62976;
+}
+
+.social-icon-linkedin:hover {
+  fill: #0a66c2;
 }
 
 .hero-art {
@@ -103,11 +123,11 @@
   position: relative;
   flex: 1.1;
   justify-content: center;
-  min-height: clamp(18rem, 38vw, 32rem);
+  min-height: clamp(27rem, 50vw, 35rem);
   background-image: radial-gradient(ellipse, rgb(70 25 43 / 0.22), transparent 72%);
   background-size: calc(58% + var(--shadow-expansion, 0%)) 8%;
   background-repeat: no-repeat;
-  background-position: center calc(91% + 1.5rem);
+  background-position: center calc(100% - 1.5rem);
 }
 
 .hero-donuts {
@@ -180,6 +200,14 @@
     animation: none;
   }
 
+  .social-icon {
+    transition: none;
+  }
+
+  .social-icon:hover {
+    transform: none;
+  }
+
   .hero-donuts {
     transform: none;
     transition: none;
@@ -236,7 +264,9 @@
   .hero-art {
     order: 2;
     flex: auto;
-    min-height: min(60vw, 22rem);
+    min-height: min(80vw, 30rem);
+    background-size: calc(72% + var(--shadow-expansion, 0%)) 10%;
+    background-position: center calc(100% - 0.75rem);
   }
 
   .hero-description {
