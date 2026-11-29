@@ -1,0 +1,46 @@
+<button
+  class="hint-dot"
+  type="button"
+  [class.is-pulsing]="pulse"
+  [attr.aria-label]="title"
+  [attr.aria-expanded]="isOpen"
+  [attr.aria-controls]="panelId"
+  (mouseenter)="onMouseEnter()"
+  (mouseleave)="onMouseLeave()"
+  (click)="toggleOnClick()"
+  (focus)="onFocus()"
+  (blur)="onBlur($event)"
+>
+  <span aria-hidden="true"></span>
+</button>
+
+<aside
+  #panel
+  class="hint-panel"
+  [id]="panelId"
+  [class.is-open]="isOpen"
+  [class.placement-top]="resolvedPlacement === 'top'"
+  [class.placement-bottom]="resolvedPlacement === 'bottom'"
+  [class.placement-left]="resolvedPlacement === 'left'"
+  [class.placement-right]="resolvedPlacement === 'right'"
+  [ngStyle]="panelStyle"
+  [attr.aria-hidden]="!isOpen"
+  role="dialog"
+  (mouseenter)="onPanelEnter()"
+  (mouseleave)="onPanelLeave()"
+>
+  <p class="hint-panel-label">Анимация</p>
+  <h3>{{ title }}</h3>
+  <p class="hint-description">{{ description }}</p>
+
+  @if (codeUrl) {
+    <a
+      class="hint-link"
+      [href]="codeUrl"
+      [attr.target]="isExternalLink ? '_blank' : null"
+      [attr.rel]="isExternalLink ? 'noopener noreferrer' : null"
+    >
+      Посмотреть реализацию <span aria-hidden="true">↗</span>
+    </a>
+  }
+</aside>

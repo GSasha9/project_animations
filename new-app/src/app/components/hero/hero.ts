@@ -1,8 +1,10 @@
 import { Component, HostListener } from '@angular/core';
+import { AnimationHint } from '../animation-hint/animation-hint';
 
 @Component({
   selector: 'app-hero',
   standalone: true,
+  imports: [AnimationHint],
   templateUrl: './hero.html',
   styleUrl: './hero.scss',
 })
