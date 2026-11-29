@@ -83,4 +83,12 @@ describe('AnimationHint', () => {
     expect(component.isOpen).toBe(false);
     vi.useRealTimers();
   });
+
+  it('should close when clicking outside the component', () => {
+    component.open();
+
+    document.body.click();
+
+    expect(component.isOpen).toBe(false);
+  });
 });

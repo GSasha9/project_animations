@@ -29,6 +29,22 @@ describe('Header', () => {
     expect(compiled.querySelector('nav a')?.textContent).toContain('Home');
   });
 
+  it('should capture the header height when scrolling starts', () => {
+    const topbar = fixture.nativeElement.querySelector('.topbar') as HTMLElement;
+
+    Object.defineProperty(topbar, 'offsetHeight', { configurable: true, value: 80 });
+    Object.defineProperty(window, 'scrollY', { configurable: true, value: 1 });
+    component.onWindowScroll();
+
+    expect(component.isScrolled).toBe(true);
+    expect(component.headerHeight).toBe(80);
+
+    Object.defineProperty(window, 'scrollY', { configurable: true, value: 0 });
+    component.onWindowScroll();
+
+    expect(component.isScrolled).toBe(false);
+  });
+
   it('should lock page scroll while the mobile menu is open', () => {
     document.body.classList.remove('header-menu-open');
 
