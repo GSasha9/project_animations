@@ -1,14 +1,18 @@
-import { Component, HostListener, OnDestroy, OnInit } from '@angular/core';
+import { Component, ElementRef, HostListener, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { AnimationHint } from '../animation-hint/animation-hint';
 
 @Component({
   selector: 'app-header',
-  imports: [],
+  imports: [AnimationHint],
   templateUrl: './header.html',
   styleUrl: './header.scss',
 })
 export class Header implements OnInit, OnDestroy {
+  @ViewChild('topbar', { static: true }) private topbar!: ElementRef<HTMLElement>;
+
   isMenuOpen = false;
   isScrolled = false;
+  headerHeight = 0;
   private isPageScrollLocked = false;
 
   ngOnInit(): void {
@@ -25,7 +29,13 @@ export class Header implements OnInit, OnDestroy {
   }
 
   private updateScrolledState(): void {
-    this.isScrolled = typeof window !== 'undefined' && window.scrollY > 0;
+    const isScrolled = typeof window !== 'undefined' && window.scrollY > 0;
+
+    if (isScrolled && !this.isScrolled) {
+      this.headerHeight = this.topbar.nativeElement.offsetHeight;
+    }
+
+    this.isScrolled = isScrolled;
   }
 
   openMenu(): void {

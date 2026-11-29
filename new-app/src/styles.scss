@@ -4,6 +4,12 @@
 
 body {
   font-family: $font-family-base;
+  background-color: white;
+}
+
+app-root {
+  display: block;
+  min-height: 100vh;
   background-color: $color-background-dark;
 }
 

@@ -1,7 +1,16 @@
-<header class="topbar" [class.is-scrolled]="isScrolled" aria-label="Main header">
-  <a href="/" class="logo-link" aria-label="Go to home page">
-    <h1 class="logo">Bakery</h1>
-  </a>
+<header #topbar class="topbar" [class.is-scrolled]="isScrolled" aria-label="Main header">
+  <div class="logo-wrap">
+    <a href="/" class="logo-link" aria-label="Go to home page">
+      <h1 class="logo">Bakery</h1>
+    </a>
+    <animation-hint
+      class="header-scroll-hint"
+      title="Хедер меняет форму при прокрутке"
+      description="После начала прокрутки хедер закрепляется сверху, сужается и превращается в компактную pill-панель."
+      codeUrl="/"
+      placement="bottom"
+    />
+  </div>
 
   <nav class="main-nav" id="main-navigation" [class.is-open]="isMenuOpen">
     <div class="nav-header">
@@ -30,19 +39,34 @@
     </ul>
   </nav>
 
-  <button
-    type="button"
-    class="menu-toggle"
-    aria-label="Toggle navigation menu"
-    [attr.aria-expanded]="isMenuOpen"
-    aria-controls="main-navigation"
-    (click)="openMenu()"
-  >
-    <span></span>
-    <span></span>
-    <span></span>
-  </button>
+  <div class="menu-toggle-wrap">
+    <button
+      type="button"
+      class="menu-toggle"
+      aria-label="Toggle navigation menu"
+      [attr.aria-expanded]="isMenuOpen"
+      aria-controls="main-navigation"
+      (click)="openMenu()"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <animation-hint
+      class="header-menu-hint"
+      title="Анимированное мобильное меню"
+      description="На узких экранах навигация выезжает справа и блокирует прокрутку страницы до закрытия меню."
+      codeUrl="/"
+      placement="bottom"
+    />
+  </div>
 </header>
+
+<div
+  class="header-spacer"
+  [style.height.px]="isScrolled ? headerHeight : 0"
+  aria-hidden="true"
+></div>
 
 <div
   class="mobile-menu-overlay"
