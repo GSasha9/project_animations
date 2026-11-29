@@ -6,7 +6,16 @@
         Customized cakes, treats and every thing sweet for all your special moments.
       </p>
 
-      <button class="hero-cta" type="button">Shop Now</button>
+      <div class="hero-cta-wrap">
+        <button class="hero-cta" type="button">Shop Now</button>
+        <animation-hint
+          class="hero-cta-hint"
+          title="Плавная анимация кнопки"
+          description="При наведении кнопка плавно меняет цвета фона и текста благодаря CSS-переходу."
+          codeUrl="/"
+          placement="right"
+        />
+      </div>
 
       <ul class="social-links" aria-label="Social media">
         <li>
@@ -27,12 +36,19 @@
       </ul>
     </div>
 
-    <div class="hero-art" aria-hidden="true" [style.--shadow-expansion]="shadowExpansion + '%'">
+    <div class="hero-art" [style.--shadow-expansion]="shadowExpansion + '%'">
       <img
         class="hero-donuts"
         src="images/donuts.png"
         alt=""
         [style.--scroll-rotation]="scrollRotation + 'deg'"
+      />
+      <animation-hint
+        class="hero-donuts-hint"
+        title="Поворот при прокрутке"
+        description="При прокрутке страницы обновляется угол поворота, а CSS-переход плавно применяет его к изображению."
+        codeUrl="/"
+        placement="top"
       />
     </div>
   </div>

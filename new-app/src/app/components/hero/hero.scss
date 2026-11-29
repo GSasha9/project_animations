@@ -21,6 +21,21 @@
   flex: 0.9;
 }
 
+.hero-cta-wrap {
+  position: relative;
+  display: inline-block;
+}
+
+.hero-cta-hint {
+  top: calc(50% - 0.625rem);
+  right: -1.5rem;
+}
+
+.hero-donuts-hint {
+  top: 18%;
+  right: 12%;
+}
+
 .hero-title {
   max-width: 29rem;
   margin: 0 0 2rem;
@@ -85,6 +100,7 @@
 
 .hero-art {
   display: flex;
+  position: relative;
   flex: 1.1;
   justify-content: center;
   min-height: clamp(18rem, 38vw, 32rem);
@@ -228,6 +244,10 @@
   }
 
   .hero-cta {
+    align-self: flex-start;
+  }
+
+  .hero-cta-wrap {
     order: 4;
     align-self: flex-start;
   }
