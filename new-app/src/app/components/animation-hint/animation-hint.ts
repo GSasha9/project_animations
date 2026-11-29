@@ -15,7 +15,7 @@ export type AnimationHintPlacement = 'top' | 'bottom' | 'left' | 'right';
 
 const HINT_ID_PREFIX_LENGTH = 2;
 const HINT_ID_LENGTH = 8;
-const POINTER_CLOSE_DELAY_MS = 10;
+const POINTER_CLOSE_DELAY_MS = 100;
 const PANEL_MARKER_GAP_PX = 12;
 const VIEWPORT_EDGE_PADDING_PX = 12;
 
@@ -135,6 +135,16 @@ export class AnimationHint implements OnInit, OnDestroy {
     }
 
     this.scheduleClose();
+  }
+
+  @HostListener('document:click', ['$event'])
+  onDocumentClick(event: MouseEvent): void {
+    if (!this.isOpen) return;
+
+    const target = event.target;
+    if (!(target instanceof Node) || !this.host.nativeElement.contains(target)) {
+      this.close();
+    }
   }
 
   @HostListener('window:blur')
