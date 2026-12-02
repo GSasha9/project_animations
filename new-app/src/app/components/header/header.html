@@ -12,19 +12,11 @@
     />
   </div>
 
-  <nav class="main-nav" id="main-navigation" [class.is-open]="isMenuOpen">
-    <div class="nav-header">
-      <span>Menu</span>
-      <button
-        type="button"
-        class="close-menu"
-        aria-label="Close navigation menu"
-        (click)="closeMenu()"
-      >
-        &times;
-      </button>
-    </div>
+  <nav class="main-nav" id="desktop-navigation" aria-label="Main navigation">
+    <ng-container *ngTemplateOutlet="menuItems"></ng-container>
+  </nav>
 
+  <ng-template #menuItems>
     <ul class="menu-list">
       <li><a href="#">Home</a></li>
       <li><a href="#">Sellers</a></li>
@@ -37,7 +29,7 @@
         </button>
       </li>
     </ul>
-  </nav>
+  </ng-template>
 
   <div class="menu-toggle-wrap">
     <button
@@ -45,7 +37,7 @@
       class="menu-toggle"
       aria-label="Toggle navigation menu"
       [attr.aria-expanded]="isMenuOpen"
-      aria-controls="main-navigation"
+      aria-controls="mobile-menu-dialog"
       (click)="openMenu()"
     >
       <span></span>
@@ -62,15 +54,32 @@
   </div>
 </header>
 
+<dialog
+  #mobileMenu
+  class="mobile-menu-dialog"
+  id="mobile-menu-dialog"
+  aria-label="Mobile navigation"
+  (click)="onMenuDialogClick($event)"
+  (close)="onMenuDialogClose()"
+>
+  <nav class="mobile-nav" id="mobile-navigation" aria-label="Mobile navigation">
+    <div class="nav-header">
+      <span>Menu</span>
+      <button
+        type="button"
+        class="close-menu"
+        aria-label="Close navigation menu"
+        (click)="closeMenu()"
+      >
+        &times;
+      </button>
+    </div>
+    <ng-container *ngTemplateOutlet="menuItems"></ng-container>
+  </nav>
+</dialog>
+
 <div
   class="header-spacer"
   [style.height.px]="isScrolled ? headerHeight : 0"
-  aria-hidden="true"
-></div>
-
-<div
-  class="mobile-menu-overlay"
-  [class.is-visible]="isMenuOpen"
-  (click)="closeMenu()"
   aria-hidden="true"
 ></div>

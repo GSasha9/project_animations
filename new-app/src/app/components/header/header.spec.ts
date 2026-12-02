@@ -25,8 +25,8 @@ describe('Header', () => {
     const compiled = fixture.nativeElement as HTMLElement;
 
     expect(compiled.querySelector('.logo')?.textContent).toContain('Bakery');
-    expect(compiled.querySelectorAll('nav a').length).toBe(4);
-    expect(compiled.querySelector('nav a')?.textContent).toContain('Home');
+    expect(compiled.querySelectorAll('#desktop-navigation a').length).toBe(4);
+    expect(compiled.querySelector('#desktop-navigation a')?.textContent).toContain('Home');
   });
 
   it('should capture the header height when scrolling starts', () => {
@@ -47,13 +47,20 @@ describe('Header', () => {
 
   it('should lock page scroll while the mobile menu is open', () => {
     document.body.classList.remove('header-menu-open');
+    const dialog = fixture.nativeElement.querySelector('dialog') as HTMLDialogElement;
+    dialog.showModal = vi.fn(() => dialog.setAttribute('open', ''));
+    dialog.close = vi.fn(() => dialog.removeAttribute('open'));
 
     component.openMenu();
 
+    expect(dialog.showModal).toHaveBeenCalledOnce();
+    expect(dialog.open).toBe(true);
     expect(document.body.classList.contains('header-menu-open')).toBe(true);
 
     component.closeMenu();
 
+    expect(dialog.close).toHaveBeenCalledOnce();
+    expect(dialog.open).toBe(false);
     expect(document.body.classList.contains('header-menu-open')).toBe(false);
   });
 });

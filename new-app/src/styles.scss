@@ -10,7 +10,8 @@ body {
 app-root {
   display: block;
   min-height: 100vh;
-  background-color: $color-background-dark;
+  overflow-x: clip;
+  background-color: $color-background;
 }
 
 body.header-menu-open {
