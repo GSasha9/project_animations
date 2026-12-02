@@ -1,0 +1,256 @@
+:host {
+  display: block;
+}
+
+.timeline-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: #201b1c;
+}
+
+.dessert-observer-hint {
+  top: 10.25rem;
+  left: max(1.5rem, calc(50% - 31rem));
+}
+
+.timeline-layout {
+  display: grid;
+  grid-template-columns: minmax(12rem, 0.8fr) minmax(0, 2fr);
+  align-items: center;
+  gap: clamp(2.5rem, 7vw, 7.5rem);
+  width: min(100% - 3rem, 62rem);
+  min-height: 34rem;
+  margin-inline: auto;
+  padding-block: 8rem 4rem;
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 13rem;
+}
+
+.collection-link {
+  display: inline-flex;
+  gap: 0.35rem;
+  align-items: center;
+  margin-bottom: 1.25rem;
+  color: inherit;
+  font-size: 0.95rem;
+  text-decoration: none;
+}
+
+.collection-link span {
+  color: #e85c5b;
+}
+
+.intro h2 {
+  max-width: 17ch;
+  margin: 0;
+  color: #e95452;
+  font-size: clamp(1.3rem, 2.1vw, 1.55rem);
+  font-weight: 600;
+  line-height: 1.25;
+  text-transform: uppercase;
+}
+
+.timeline {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.timeline::before {
+  position: absolute;
+  inset: 0 0 auto;
+  border-top: 2px dashed #aaa2a2;
+  content: '';
+}
+
+.timeline-card {
+  --card-delay: 0ms;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  text-align: center;
+}
+
+.timeline-card:nth-child(2) {
+  --card-delay: 180ms;
+}
+
+.timeline-card:nth-child(3) {
+  --card-delay: 360ms;
+}
+
+.marker {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  background: #c56df3;
+  opacity: 0;
+  transform: scale(0.55);
+  transition: all 550ms ease var(--card-delay);
+}
+
+.timeline-card:nth-child(2) .marker {
+  background: #7185ff;
+}
+
+.timeline-card:nth-child(3) .marker {
+  background: #ed72df;
+}
+
+.dessert-line-hint {
+  top: -0.625rem;
+  left: calc(0% + 0.7rem);
+}
+
+.connector {
+  position: absolute;
+  top: 0.75rem;
+  width: 1px;
+  height: 2.8rem;
+  background: #c8bfc0;
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 500ms ease calc(var(--card-delay) + 100ms);
+}
+
+.dessert-image {
+  display: grid;
+  width: clamp(7rem, 12vw, 8.5rem);
+  aspect-ratio: 1;
+  margin-top: 3.55rem;
+  overflow: hidden;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0.65rem 1.5rem rgb(223 147 147 / 0.14);
+  opacity: 0;
+  transform: translateY(0.65rem) scale(0.92);
+  transition: all 650ms ease calc(var(--card-delay) + 170ms);
+}
+
+.dessert-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.timeline-card p {
+  max-width: 13rem;
+  margin: 1.15rem 0 0;
+  font-size: clamp(0.9rem, 1.4vw, 1rem);
+  line-height: 1.25;
+  opacity: 0;
+  transition: opacity 500ms ease calc(var(--card-delay) + 260ms);
+}
+
+:host(.is-visible) .marker,
+:host(.is-visible) .dessert-image,
+:host(.is-visible) .timeline-card p {
+  opacity: 1;
+  transform: none;
+}
+
+:host(.is-visible) .connector {
+  transform: scaleY(1);
+}
+
+@media (width < 768px) {
+  .timeline-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3rem;
+    width: min(100% - 2.5rem, 30rem);
+    min-height: 0;
+    padding-block: 7rem 3.5rem;
+  }
+
+  .intro {
+    min-height: 10rem;
+  }
+
+  .intro h2 {
+    max-width: 18ch;
+    font-size: clamp(1.35rem, 6vw, 1.6rem);
+  }
+
+  .timeline {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+    padding-left: 0.4rem;
+  }
+
+  .timeline::before {
+    inset: 0 auto 0 0.9rem;
+    width: 0;
+    border: 0;
+    border-left: 2px dashed #aaa2a2;
+  }
+
+  .timeline-card {
+    display: grid;
+    grid-template-columns: 1rem 6.25rem minmax(0, 1fr);
+    grid-template-areas: 'marker image description';
+    justify-items: start;
+    gap: 0.9rem;
+    min-height: 6.25rem;
+    text-align: left;
+  }
+
+  .marker {
+    position: relative;
+    top: auto;
+    grid-area: marker;
+    justify-self: center;
+    margin-top: 2.7rem;
+  }
+
+  .connector {
+    top: 3.05rem;
+    left: 0.9rem;
+    width: 1rem;
+    height: 1px;
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+
+  :host(.is-visible) .connector {
+    transform: scaleX(1);
+  }
+
+  .dessert-image {
+    grid-area: image;
+    width: 6.25rem;
+    margin: 0;
+  }
+
+  .timeline-card p {
+    grid-area: description;
+    align-self: center;
+    max-width: 16rem;
+    margin: 0;
+    font-size: 0.95rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}

@@ -1,5 +1,29 @@
 @use '../../../styles/colors' as *;
 
+:host {
+  display: block;
+  position: relative;
+  isolation: isolate;
+}
+
+:host::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0 auto 0 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  content: '';
+  background: linear-gradient(180deg, $color-background-dark 90%, #fdb9b9 100%);
+  clip-path: url('#hero-wave-clip');
+}
+
+.hero-wave-svg {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
 .hero {
   display: flex;
   flex-direction: column;
@@ -7,7 +31,6 @@
   gap: 2rem;
   min-height: 100vh;
   padding: 6rem 2rem;
-  background-color: $color-background-dark;
 }
 
 .hero-main {
