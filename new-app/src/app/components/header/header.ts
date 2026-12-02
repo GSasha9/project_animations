@@ -1,14 +1,16 @@
 import { Component, ElementRef, HostListener, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
 import { AnimationHint } from '../animation-hint/animation-hint';
 
 @Component({
   selector: 'app-header',
-  imports: [AnimationHint],
+  imports: [AnimationHint, NgTemplateOutlet],
   templateUrl: './header.html',
   styleUrl: './header.scss',
 })
 export class Header implements OnInit, OnDestroy {
   @ViewChild('topbar', { static: true }) private topbar!: ElementRef<HTMLElement>;
+  @ViewChild('mobileMenu', { static: true }) private mobileMenu!: ElementRef<HTMLDialogElement>;
 
   isMenuOpen = false;
   isScrolled = false;
@@ -39,11 +41,34 @@ export class Header implements OnInit, OnDestroy {
   }
 
   openMenu(): void {
+    const dialog = this.mobileMenu.nativeElement;
+
+    if (dialog.open) {
+      return;
+    }
+
+    dialog.showModal();
     this.isMenuOpen = true;
     this.lockPageScroll();
   }
 
   closeMenu(): void {
+    const dialog = this.mobileMenu.nativeElement;
+
+    this.isMenuOpen = false;
+    if (dialog.open) {
+      dialog.close();
+    }
+    this.unlockPageScroll();
+  }
+
+  onMenuDialogClick(event: MouseEvent): void {
+    if (event.target === event.currentTarget) {
+      this.closeMenu();
+    }
+  }
+
+  onMenuDialogClose(): void {
     this.isMenuOpen = false;
     this.unlockPageScroll();
   }

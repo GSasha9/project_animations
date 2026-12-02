@@ -1,0 +1,52 @@
+<section class="timeline-section" aria-labelledby="dessert-timeline-title">
+  <animation-hint
+    class="dessert-observer-hint"
+    title="IntersectionObserver запускает анимацию"
+    description="Observer отслеживает появление заголовка секции в области экрана. При пересечении порога добавляется класс is-visible, запускающий анимацию линии и карточек."
+    codeUrl="/"
+    placement="bottom"
+  />
+  <div class="timeline-layout">
+    <div class="intro">
+      <a class="collection-link" href="#dessert-timeline">
+        See Collection
+        <span aria-hidden="true">↗</span>
+      </a>
+      <h2 #timelineLayout id="dessert-timeline-title">Our fine home made chocolates</h2>
+    </div>
+
+    <ol class="timeline" id="dessert-timeline" aria-label="Dessert collection">
+      <li class="timeline-card">
+        <span class="marker" aria-hidden="true"></span>
+        <span class="connector" aria-hidden="true"></span>
+        <animation-hint
+          class="dessert-line-hint"
+          title="Появление десертов по очереди"
+          description="Маркеры, изображения и подписи появляются последовательно: для каждого карточного элемента задана своя задержка."
+          codeUrl="/"
+          placement="bottom"
+        />
+        <div class="dessert-image" role="img" aria-label="Dessert image placeholder 1">
+          <img src="images/cake1.png" alt="Cake" />
+        </div>
+        <p>There are some redeeming factors in greeking text</p>
+      </li>
+      <li class="timeline-card">
+        <span class="marker" aria-hidden="true"></span>
+        <span class="connector" aria-hidden="true"></span>
+        <div class="dessert-image" role="img" aria-label="Dessert image placeholder 2">
+          <img src="images/cake2.png" alt="Cake" />
+        </div>
+        <p>There are some redeeming factors in greeking text</p>
+      </li>
+      <li class="timeline-card">
+        <span class="marker" aria-hidden="true"></span>
+        <span class="connector" aria-hidden="true"></span>
+        <div class="dessert-image" role="img" aria-label="Dessert image placeholder 3">
+          <img src="images/cake3.png" alt="Cake" />
+        </div>
+        <p>There are some redeeming factors in greeking text</p>
+      </li>
+    </ol>
+  </div>
+</section>
