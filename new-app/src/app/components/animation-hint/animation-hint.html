@@ -34,13 +34,14 @@
   <p class="hint-description">{{ description }}</p>
 
   @if (codeUrl) {
-    <a
-      class="hint-link"
-      [href]="codeUrl"
-      [attr.target]="isExternalLink ? '_blank' : null"
-      [attr.rel]="isExternalLink ? 'noopener noreferrer' : null"
-    >
-      Посмотреть реализацию <span aria-hidden="true">↗</span>
-    </a>
+    @if (isExternalLink) {
+      <a class="hint-link" [href]="codeUrl" target="_blank" rel="noopener noreferrer">
+        Посмотреть реализацию <span aria-hidden="true">↗</span>
+      </a>
+    } @else {
+      <a class="hint-link" [routerLink]="codeUrl">
+        Посмотреть реализацию <span aria-hidden="true">↗</span>
+      </a>
+    }
   }
 </aside>

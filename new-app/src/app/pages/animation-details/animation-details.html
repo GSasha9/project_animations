@@ -1,0 +1,70 @@
+<section class="details-page">
+  @if (animation(); as item) {
+    <header class="details-heading">
+      <div>
+        <h1>{{ item.title }}</h1>
+        <p class="description">{{ item.description }}</p>
+      </div>
+      <a class="back-link" routerLink="/" aria-label="Back to home">
+        <span aria-hidden="true">← Назад</span>
+      </a>
+    </header>
+
+    <div class="details-workspace">
+      <section class="preview-panel" aria-labelledby="preview-title">
+        <div class="panel-heading">
+          <div>
+            <h2 id="preview-title">Посмотреть анимацию</h2>
+          </div>
+          <span class="live-indicator"><span></span> Interactive</span>
+        </div>
+        <app-animation-preview [kind]="item.preview" />
+      </section>
+
+      <section class="code-panel" aria-labelledby="code-title">
+        <div class="panel-heading code-heading">
+          <div>
+            <h2 id="code-title">Реализация</h2>
+          </div>
+          <button class="copy-button" type="button" (click)="copyActiveCode()">
+            <i class="bi bi-clipboard" aria-hidden="true"></i>
+            Copy {{ activeTab().toUpperCase() }}
+          </button>
+        </div>
+
+        <div class="code-tabs" role="tablist" aria-label="Source code language">
+          @for (tab of tabs; track tab) {
+            <button
+              class="code-tab"
+              type="button"
+              role="tab"
+              [attr.aria-selected]="activeTab() === tab"
+              [class.is-active]="activeTab() === tab"
+              (click)="selectTab(tab)"
+            >
+              {{ tab.toUpperCase() }}
+            </button>
+          }
+        </div>
+
+        <div
+          class="code-scroll"
+          role="tabpanel"
+          [attr.aria-label]="activeTab().toUpperCase() + ' source code'"
+        >
+          <pre><code>@for (token of highlightedCode(); track $index) {<span [class]="'token-' + token.type">{{ token.text }}</span>}</code></pre>
+        </div>
+        <p class="copy-message" aria-live="polite">{{ copyMessage() }}</p>
+      </section>
+    </div>
+  } @else {
+    <div class="not-found">
+      <p class="eyebrow">Анимация не найдена</p>
+      <h1>Ошибка! Анимация не найдена</h1>
+      <p>
+        Проверьте ссылку или вернитесь на главную страницу, чтобы ознакомиться с другими анимациями
+      </p>
+      <a class="home-button" routerLink="/">Вернуться на главную</a>
+    </div>
+  }
+</section>
