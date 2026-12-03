@@ -245,6 +245,15 @@
     margin: 0;
     font-size: 0.95rem;
   }
+
+  .dessert-observer-hint {
+    top: 8.25rem;
+  }
+
+  .dessert-line-hint {
+    top: -1rem;
+    left: -0.15rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
