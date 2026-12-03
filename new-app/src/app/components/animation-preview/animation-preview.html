@@ -1,0 +1,59 @@
+<div class="preview-stage">
+  @switch (kind()) {
+    @case ('button-hover') {
+      <button class="shop-button" type="button">Shop now</button>
+      <p class="preview-instruction">Наведи на кнопку/p></p>
+    }
+    @case ('scroll-rotation') {
+      <div class="donut-art" [style.transform]="'rotate(' + rotation() + 'deg)'">
+        <img src="images/donuts.png" alt="Donuts" />
+      </div>
+      <label class="rotation-control">
+        Позиция скролла
+        <input
+          type="range"
+          min="0"
+          max="6"
+          step="0.1"
+          [value]="rotation()"
+          (input)="setRotation($event)"
+        />
+        <span>{{ rotation() | number: '1.1-1' }}°</span>
+      </label>
+    }
+    @case ('arrow-wave') {
+      <div class="arrow-wave" [class.is-playing]="isWavePlaying()" aria-label="Animated arrows">
+        <span><img src="images/arrow.png" alt="" /></span>
+        <span><img src="images/arrow.png" alt="" /></span>
+        <span><img src="images/arrow.png" alt="" /></span>
+        <span><img src="images/arrow.png" alt="" /></span>
+      </div>
+      <button class="preview-button" type="button" (click)="replayWave()">Старт</button>
+    }
+    @case ('header-scroll') {
+      <div class="header-demo" [class.is-scrolled]="isHeaderScrolled()">
+        <span class="demo-logo">Bakery</span>
+        <span class="demo-nav">Home&nbsp;&nbsp; Sellers&nbsp;&nbsp; Articles</span>
+      </div>
+      <button
+        class="preview-button"
+        type="button"
+        (click)="isHeaderScrolled.set(!isHeaderScrolled())"
+      >
+        {{ isHeaderScrolled() ? 'Отмена' : 'Симулировать скролл' }}
+      </button>
+    }
+    @case ('mobile-menu') {
+      <div class="menu-demo">
+        <button class="menu-toggle" type="button" (click)="isMenuOpen.set(!isMenuOpen())">
+          {{ isMenuOpen() ? 'Закрыть меню' : 'Открыть меню' }}
+        </button>
+        <nav class="menu-panel" [class.is-open]="isMenuOpen()" aria-label="Preview navigation">
+          <a href="#preview-home" (click)="$event.preventDefault()">Home</a>
+          <a href="#preview-work" (click)="$event.preventDefault()">Our work</a>
+          <a href="#preview-contact" (click)="$event.preventDefault()">Contact</a>
+        </nav>
+      </div>
+    }
+  }
+</div>

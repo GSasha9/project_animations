@@ -1,0 +1,241 @@
+:host {
+  display: grid;
+  width: 100%;
+  min-height: 18rem;
+  place-items: center;
+}
+
+.preview-stage {
+  display: flex;
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 1.5rem;
+  width: 100%;
+  min-height: 18rem;
+  overflow: hidden;
+  border: 1px solid rgb(93 1 148 / 0.12);
+  border-radius: 1rem;
+  background: radial-gradient(ellipse at 50% 20%, rgb(227 80 80 / 0.1), transparent 55%), #fffafa;
+}
+
+.shop-button,
+.preview-button,
+.menu-toggle {
+  border: 1px solid #973499;
+  border-radius: 0.6rem;
+  background: #973499;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 200ms ease,
+    color 200ms ease,
+    transform 200ms ease;
+}
+
+.shop-button {
+  padding: 0.8rem 1.4rem;
+}
+
+.shop-button:hover,
+.shop-button:focus-visible {
+  background: transparent;
+  color: #973499;
+  transform: translateY(-2px);
+}
+
+.preview-button,
+.menu-toggle {
+  padding: 0.6rem 0.9rem;
+}
+
+.preview-button:hover,
+.menu-toggle:hover {
+  background: transparent;
+  color: #973499;
+}
+
+.preview-instruction {
+  margin: 0;
+  color: #746674;
+  font-size: 0.8rem;
+}
+
+.donut-art {
+  display: flex;
+  font-size: clamp(2.4rem, 6vw, 4rem);
+  transition: transform 120ms ease-out;
+  justify-content: center;
+
+  img {
+    width: 70%;
+  }
+}
+
+.rotation-control {
+  display: grid;
+  grid-template-columns: auto minmax(8rem, 14rem) 3rem;
+  align-items: center;
+  gap: 0.7rem;
+  color: #514351;
+  font-size: 0.8rem;
+}
+
+.rotation-control input {
+  border: 1px solid rgb(93 1 148 / 0.35);
+  border-radius: 50px;
+  background: rgb(255 255 255 / 0.8);
+  accent-color: #973499;
+}
+
+.rotation-control span {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.arrow-wave {
+  display: flex;
+  flex-direction: column;
+  height: 6rem;
+  align-items: flex-start;
+  gap: 0.1rem;
+  color: #973499;
+  font-size: 2rem;
+}
+
+.arrow-wave span {
+  opacity: 0.3;
+  height: 10px;
+}
+
+.arrow-wave.is-playing span {
+  animation: arrow-wave 1.2s ease-in-out 1 both;
+}
+
+.arrow-wave.is-playing span:nth-child(2) {
+  animation-delay: 120ms;
+}
+
+.arrow-wave.is-playing span:nth-child(3) {
+  animation-delay: 240ms;
+}
+
+.arrow-wave.is-playing span:nth-child(4) {
+  animation-delay: 360ms;
+}
+
+@keyframes arrow-wave {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: translateY(0);
+  }
+
+  50% {
+    opacity: 1;
+    transform: translateY(0.8rem);
+  }
+}
+
+.header-demo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: min(90%, 32rem);
+  padding: 1rem 1.5rem;
+  border-radius: 0 0 1.5rem 1.5rem;
+  background: white;
+  box-shadow: 0 0.35rem 1rem rgb(206 68 228 / 0.35);
+  transition:
+    width 350ms ease,
+    padding 350ms ease,
+    border-radius 350ms ease,
+    transform 350ms ease;
+}
+
+.header-demo.is-scrolled {
+  width: min(72%, 24rem);
+  padding: 0.65rem 1.2rem;
+  border-radius: 999px;
+  transform: translateY(-0.7rem);
+}
+
+.demo-logo {
+  color: #973499;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.demo-nav {
+  color: #746674;
+  font-size: 0.68rem;
+}
+
+.menu-demo {
+  display: flex;
+  position: relative;
+  width: min(90%, 24rem);
+  min-height: 12rem;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.menu-panel {
+  display: flex;
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(70%, 15rem);
+  flex-direction: column;
+  gap: 1rem;
+  padding: 2rem 1.25rem;
+  border-radius: 1rem 0 0 1rem;
+  background: #fff;
+  box-shadow: -0.5rem 0 1.5rem rgb(0 0 0 / 0.12);
+  transform: translateX(110%);
+  transition: transform 350ms ease;
+}
+
+.menu-panel.is-open {
+  transform: translateX(0);
+}
+
+.menu-panel a {
+  color: #5d0194;
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (width <= 520px) {
+  .rotation-control {
+    grid-template-columns: 1fr auto;
+    width: 85%;
+  }
+
+  .rotation-control input {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .demo-nav {
+    display: none;
+  }
+}

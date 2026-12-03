@@ -10,6 +10,7 @@ import {
   inject,
 } from '@angular/core';
 import { NgStyle } from '@angular/common';
+import { RouterLink } from '@angular/router';
 
 export type AnimationHintPlacement = 'top' | 'bottom' | 'left' | 'right';
 
@@ -22,7 +23,7 @@ const VIEWPORT_EDGE_PADDING_PX = 12;
 @Component({
   selector: 'animation-hint',
   standalone: true,
-  imports: [NgStyle],
+  imports: [NgStyle, RouterLink],
   templateUrl: './animation-hint.html',
   styleUrl: './animation-hint.scss',
 })
