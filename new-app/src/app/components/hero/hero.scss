@@ -309,3 +309,9 @@
     order: 5;
   }
 }
+
+@media (width <= 767px) {
+  :host::before {
+    clip-path: url('#hero-wave-clip-mobile');
+  }
+}
