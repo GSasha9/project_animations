@@ -22,6 +22,10 @@ export class Header implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
+    const dialog = this.mobileMenu.nativeElement;
+    if (dialog.open) {
+      dialog.close();
+    }
     this.unlockPageScroll();
   }
 
