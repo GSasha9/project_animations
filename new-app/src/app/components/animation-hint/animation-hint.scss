@@ -17,11 +17,11 @@
 }
 
 .hint-dot > span {
-  width: 0.8rem;
-  height: 0.8rem;
+  width: 1rem;
+  height: 1rem;
   border: 1px solid rgb(255 255 255 / 0.75);
   border-radius: 50%;
-  background: #c447c6;
+  background: #4644c6;
   box-shadow:
     0 0 0.45rem rgb(196 71 198 / 0.75),
     0 0 1rem rgb(196 71 198 / 0.35);
@@ -63,48 +63,10 @@
   opacity: 1;
   pointer-events: auto;
   transform: translateY(0) scale(1);
+  z-index: 99;
   transition:
     opacity 180ms ease,
     transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.hint-panel::before {
-  content: '';
-  position: absolute;
-  display: block;
-  background: rgb(196 71 198 / 0.8);
-}
-
-.hint-panel.placement-top::before {
-  bottom: calc(-1 * var(--hint-connector-length));
-  left: var(--hint-connector-offset-x);
-  width: 1px;
-  height: var(--hint-connector-length);
-  transform: translateX(-50%);
-}
-
-.hint-panel.placement-bottom::before {
-  top: calc(-1 * var(--hint-connector-length));
-  left: var(--hint-connector-offset-x);
-  width: 1px;
-  height: var(--hint-connector-length);
-  transform: translateX(-50%);
-}
-
-.hint-panel.placement-left::before {
-  top: var(--hint-connector-offset-y);
-  right: calc(-1 * var(--hint-connector-length));
-  width: var(--hint-connector-length);
-  height: 1px;
-  transform: translateY(-50%);
-}
-
-.hint-panel.placement-right::before {
-  top: var(--hint-connector-offset-y);
-  left: calc(-1 * var(--hint-connector-length));
-  width: var(--hint-connector-length);
-  height: 1px;
-  transform: translateY(-50%);
 }
 
 .hint-panel-label {

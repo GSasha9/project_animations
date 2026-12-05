@@ -17,7 +17,7 @@ export type AnimationHintPlacement = 'top' | 'bottom' | 'left' | 'right';
 const HINT_ID_PREFIX_LENGTH = 2;
 const HINT_ID_LENGTH = 8;
 const POINTER_CLOSE_DELAY_MS = 100;
-const PANEL_MARKER_GAP_PX = 12;
+const PANEL_MARKER_GAP_PX = 6;
 const VIEWPORT_EDGE_PADDING_PX = 12;
 
 @Component({
@@ -31,6 +31,7 @@ export class AnimationHint implements OnInit, OnDestroy {
   private static scrollLockCount = 0;
   private static originalBodyOverflow = '';
   private static originalDocumentOverflow = '';
+  private static openHints = new Set<AnimationHint>();
 
   @Input() title = 'Интересная анимация';
   @Input() description = '';
@@ -60,6 +61,7 @@ export class AnimationHint implements OnInit, OnDestroy {
 
   ngOnDestroy(): void {
     this.clearCloseTimer();
+    AnimationHint.openHints.delete(this);
     this.releaseScrollLock();
   }
 
@@ -155,7 +157,11 @@ export class AnimationHint implements OnInit, OnDestroy {
 
   open(): void {
     if (this.isOpen) return;
+    AnimationHint.openHints.forEach((hint) => {
+      if (hint !== this) hint.close();
+    });
     this.isOpen = true;
+    AnimationHint.openHints.add(this);
     this.acquireScrollLock();
     this.resolvedPlacement = this.placement;
     requestAnimationFrame(() => this.updatePosition());
@@ -165,6 +171,7 @@ export class AnimationHint implements OnInit, OnDestroy {
     this.clearCloseTimer();
     if (!this.isOpen) return;
     this.isOpen = false;
+    AnimationHint.openHints.delete(this);
     this.releaseScrollLock();
   }
 
@@ -226,6 +233,14 @@ export class AnimationHint implements OnInit, OnDestroy {
     const edge = VIEWPORT_EDGE_PADDING_PX;
     const centerX = dotRect.left + horizontalRadius;
     const centerY = dotRect.top + verticalRadius;
+    const header = document.querySelector<HTMLElement>('header.topbar');
+    const headerRect = header ? header.getBoundingClientRect() : null;
+    const overlapsHeader = (position: { left: number; top: number }): boolean =>
+      headerRect !== null &&
+      position.left < headerRect.right &&
+      position.left + width > headerRect.left &&
+      position.top < headerRect.bottom &&
+      position.top + height > headerRect.top;
 
     const candidates: Record<AnimationHintPlacement, { left: number; top: number }> = {
       top: {
@@ -252,7 +267,8 @@ export class AnimationHint implements OnInit, OnDestroy {
         position.left >= edge &&
         position.top >= edge &&
         position.left + width <= window.innerWidth - edge &&
-        position.top + height <= window.innerHeight - edge
+        position.top + height <= window.innerHeight - edge &&
+        !overlapsHeader(position)
       );
     };
 
@@ -263,20 +279,20 @@ export class AnimationHint implements OnInit, OnDestroy {
       ),
     ];
 
-    this.resolvedPlacement = placementOrder.find((position) => fits(position)) ?? this.placement;
+    const preferredPosition = candidates[this.placement];
+    this.resolvedPlacement =
+      placementOrder.find((position) => fits(position)) ??
+      (overlapsHeader(preferredPosition) ? 'bottom' : this.placement);
 
     const position = candidates[this.resolvedPlacement];
     const left = Math.max(edge, Math.min(position.left, window.innerWidth - width - edge));
-    const top = Math.max(edge, Math.min(position.top, window.innerHeight - height - edge));
-    const connectorOffsetX = Math.max(edge, Math.min(centerX - left, width - edge));
-    const connectorOffsetY = Math.max(edge, Math.min(centerY - top, height - edge));
-
+    const overlapsHeaderHorizontally =
+      headerRect !== null && left < headerRect.right && left + width > headerRect.left;
+    const minTop = overlapsHeaderHorizontally ? Math.max(edge, headerRect.bottom + edge) : edge;
+    const top = Math.max(minTop, Math.min(position.top, window.innerHeight - height - edge));
     this.panelStyle = {
       left: `${left}px`,
       top: `${top}px`,
-      '--hint-connector-length': `${gap}px`,
-      '--hint-connector-offset-x': `${connectorOffsetX}px`,
-      '--hint-connector-offset-y': `${connectorOffsetY}px`,
     };
     this.changeDetector.markForCheck();
   }

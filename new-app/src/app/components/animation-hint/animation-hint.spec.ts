@@ -21,6 +21,8 @@ describe('AnimationHint', () => {
 
   afterEach(() => {
     fixture.destroy();
+    document.querySelector('header.topbar')?.remove();
+    vi.restoreAllMocks();
     document.body.style.overflow = '';
     document.documentElement.style.overflow = '';
   });
@@ -62,6 +64,18 @@ describe('AnimationHint', () => {
     expect(component.isOpen).toBe(false);
   });
 
+  it('should close another hint when a new hint opens', () => {
+    const secondFixture = TestBed.createComponent(AnimationHint);
+    const secondComponent = secondFixture.componentInstance;
+
+    component.open();
+    secondComponent.open();
+
+    expect(component.isOpen).toBe(false);
+    expect(secondComponent.isOpen).toBe(true);
+    secondFixture.destroy();
+  });
+
   it('should close after the pointer leaves the hint', () => {
     component.isOpen = true;
     vi.useFakeTimers();
@@ -90,5 +104,48 @@ describe('AnimationHint', () => {
     document.body.click();
 
     expect(component.isOpen).toBe(false);
+  });
+
+  it('should place the panel below a fixed header when its preferred position overlaps it', () => {
+    const header = document.createElement('header');
+    header.className = 'topbar';
+    header.style.position = 'fixed';
+    document.body.append(header);
+    vi.spyOn(header, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 400, 80));
+
+    const marker = fixture.nativeElement.querySelector('.hint-dot') as HTMLElement;
+    vi.spyOn(marker, 'getBoundingClientRect').mockReturnValue(new DOMRect(180, 140, 20, 20));
+    const dot = marker.querySelector('span') as HTMLElement;
+    vi.spyOn(dot, 'getBoundingClientRect').mockReturnValue(new DOMRect(180, 140, 20, 20));
+    const panel = fixture.nativeElement.querySelector('.hint-panel') as HTMLElement;
+    Object.defineProperty(panel, 'offsetWidth', { configurable: true, value: 200 });
+    Object.defineProperty(panel, 'offsetHeight', { configurable: true, value: 60 });
+    component.placement = 'top';
+    component['updatePosition']();
+
+    expect(component.resolvedPlacement).toBe('bottom');
+    expect(Number.parseFloat(component.panelStyle['top'])).toBeGreaterThanOrEqual(92);
+  });
+
+  it('should keep a clearance below a fixed header', () => {
+    const header = document.createElement('header');
+    header.className = 'topbar';
+    header.style.position = 'fixed';
+    document.body.append(header);
+    vi.spyOn(header, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 400, 80));
+
+    const marker = fixture.nativeElement.querySelector('.hint-dot') as HTMLElement;
+    vi.spyOn(marker, 'getBoundingClientRect').mockReturnValue(new DOMRect(180, 40, 20, 20));
+    const dot = marker.querySelector('span') as HTMLElement;
+    vi.spyOn(dot, 'getBoundingClientRect').mockReturnValue(new DOMRect(180, 40, 20, 20));
+    const panel = fixture.nativeElement.querySelector('.hint-panel') as HTMLElement;
+    Object.defineProperty(panel, 'offsetWidth', { configurable: true, value: 200 });
+    Object.defineProperty(panel, 'offsetHeight', { configurable: true, value: 60 });
+
+    component.open();
+    component['updatePosition']();
+
+    expect(component.isOpen).toBe(true);
+    expect(Number.parseFloat(component.panelStyle['top'])).toBeGreaterThanOrEqual(92);
   });
 });
