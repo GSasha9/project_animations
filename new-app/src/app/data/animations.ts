@@ -1,5 +1,11 @@
 export type AnimationPreviewKind =
-  'button-hover' | 'scroll-rotation' | 'arrow-wave' | 'header-scroll' | 'mobile-menu';
+  | 'button-hover'
+  | 'scroll-rotation'
+  | 'arrow-wave'
+  | 'header-scroll'
+  | 'mobile-menu'
+  | 'dessert-observer'
+  | 'dessert-stagger';
 
 export type AnimationCodeTab = 'html' | 'css' | 'js';
 
@@ -18,7 +24,7 @@ export const ANIMATIONS: AnimationExample[] = [
     title: 'Плавная анимация кнопки',
     category: 'Интерактивность',
     description:
-      'Кнопка плавно меняет цвет фона и текста при наведении. Наведите курсор или перейдите к ней клавишей Tab.',
+      'В HTML используется обычная кнопка с классом shop-button. Свойство transition указывает браузеру плавно менять фон и цвет текста за 200 мс с функцией ease. При наведении курсора (:hover) или клавиатурном фокусе (:focus-visible) фон становится прозрачным, а текст — фиолетовым. Оба состояния описаны в CSS, поэтому JavaScript для этой анимации не нужен. Попробуйте навести курсор на кнопку или перейти к ней клавишей Tab.',
     preview: 'button-hover',
     code: {
       html: '<button class="shop-button" type="button">Shop now</button>',
@@ -96,10 +102,10 @@ window.addEventListener('scroll', () => {
     title: 'Компактный хедер при прокрутке',
     category: 'Прокрутка',
     description:
-      'При прокрутке хедер закрепляется сверху и превращается в компактную панель. Переключите состояние демо.',
+      'В JavaScript находит <header> через querySelector и подписывается на событие scroll. Когда страница прокручена ниже начала, classList.toggle добавляет класс is-scrolled, при возврате наверх класс снимается. CSS для этого класса закрепляет хедер у верхнего края, центрирует его и уменьшает ширину, отступы и скругление. Свойство transition плавно анимирует изменение ширины, отступов и формы. В демо состояние можно переключить кнопкой.',
     preview: 'header-scroll',
     code: {
-      html: '<header class="topbar" [class.is-scrolled]="isScrolled">Bakery</header>',
+      html: '<header class="topbar">Bakery</header>',
       css: `.topbar {
   padding: 1rem 2rem;
   border-radius: 0 0 2rem 2rem;
@@ -114,12 +120,11 @@ window.addEventListener('scroll', () => {
   border-radius: 999px;
   transform: translateX(-50%);
 }`,
-      js: `isScrolled = false;
+      js: `const topbar = document.querySelector('.topbar');
 
-@HostListener('window:scroll')
-onWindowScroll(): void {
-  this.isScrolled = window.scrollY > 0;
-}`,
+window.addEventListener('scroll', () => {
+  topbar.classList.toggle('is-scrolled', window.scrollY > 0);
+}, { passive: true });`,
     },
   },
   {
@@ -127,11 +132,18 @@ onWindowScroll(): void {
     title: 'Выезжающее мобильное меню',
     category: 'Интерактивность',
     description:
-      'На узких экранах меню плавно выезжает справа. В демо нажмите кнопку, чтобы открыть или закрыть панель.',
+      'Мобильное меню реализовано на ванильном JavaScript: при открытии панель и область затемнения получают класс is-open, а при закрытии этот класс снимается. CSS переводит панель за правый край через transform: translateX и плавно возвращает её в видимую область с помощью transition. При открытии JavaScript блокирует прокрутку страницы и даёт фокус кнопке закрытия. Панель можно закрыть по кнопке «×», клику на затемнённую область или клавише Escape.',
     preview: 'mobile-menu',
     code: {
-      html: `<button type="button" (click)="isOpen = !isOpen">Menu</button>
-<nav class="mobile-menu" [class.is-open]="isOpen">Navigation</nav>`,
+      html: `<button class="menu-toggle" type="button" aria-expanded="false">
+  Menu
+</button>
+<div class="menu-backdrop" aria-hidden="true"></div>
+<nav class="mobile-menu" aria-label="Mobile navigation">
+  <button class="close-menu" type="button" aria-label="Close menu">&times;</button>
+  <a href="#home">Home</a>
+  <a href="#work">Our work</a>
+</nav>`,
       css: `.mobile-menu {
   position: fixed;
   inset: 0 0 0 auto;
@@ -142,12 +154,123 @@ onWindowScroll(): void {
 
 .mobile-menu.is-open {
   transform: translateX(0);
-}`,
-      js: `isOpen = false;
+}
 
-toggleMenu(): void {
-  this.isOpen = !this.isOpen;
+.menu-backdrop {
+  position: fixed;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.menu-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
 }`,
+      js: `const menu = document.querySelector('.mobile-menu');
+const toggleButton = document.querySelector('.menu-toggle');
+const closeButton = document.querySelector('.close-menu');
+const backdrop = document.querySelector('.menu-backdrop');
+
+function openMenu() {
+  menu.classList.add('is-open');
+  backdrop.classList.add('is-open');
+  toggleButton.setAttribute('aria-expanded', 'true');
+  document.body.classList.add('menu-open');
+  closeButton.focus();
+}
+
+function closeMenu() {
+  menu.classList.remove('is-open');
+  backdrop.classList.remove('is-open');
+  toggleButton.setAttribute('aria-expanded', 'false');
+  document.body.classList.remove('menu-open');
+  toggleButton.focus();
+}
+
+toggleButton.addEventListener('click', openMenu);
+closeButton.addEventListener('click', closeMenu);
+backdrop.addEventListener('click', closeMenu);
+
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') closeMenu();
+});`,
+    },
+  },
+  {
+    slug: 'intersection-observer',
+    title: 'Запуск анимации при появлении в области экрана',
+    category: 'Прокрутка',
+    description:
+      'IntersectionObserver следит за секцией и сообщает, когда она появляется в области прокрутки. Когда пересекается не менее 15% секции, JavaScript добавляет класс is-visible, а CSS плавно показывает содержимое. В демо нажмите кнопку, чтобы прокрутить внутреннюю область и вызвать наблюдатель.',
+    preview: 'dessert-observer',
+    code: {
+      html: `<div class="scroll-demo">
+  <div class="scroll-demo__spacer">Прокрутите к секции</div>
+  <section class="dessert-section">Десерты появились</section>
+</div>`,
+      css: `.dessert-section {
+  opacity: 0;
+  transform: translateY(1rem);
+  transition: opacity 500ms ease, transform 500ms ease;
+}
+
+.dessert-section.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}`,
+      js: `const viewport = document.querySelector('.scroll-demo');
+const section = document.querySelector('.dessert-section');
+
+const observer = new IntersectionObserver(([entry], observer) => {
+  if (!entry.isIntersecting) return;
+  entry.target.classList.add('is-visible');
+  observer.unobserve(entry.target);
+}, { root: viewport, threshold: 0.15 });
+
+observer.observe(section);`,
+    },
+  },
+  {
+    slug: 'dessert-stagger',
+    title: 'Постепенное появление десертов',
+    category: 'CSS-анимация',
+    description:
+      'После появления секции карточки показываются одна за другой. CSS задаёт каждой карточке свою задержку через nth-child, поэтому не нужен отдельный JavaScript-таймер для каждой. Класс is-visible запускает переход, а кнопка в демо позволяет повторить последовательность.',
+    preview: 'dessert-stagger',
+    code: {
+      html: `<ol class="timeline">
+  <li class="dessert-card">Торт</li>
+  <li class="dessert-card">Пирожное</li>
+  <li class="dessert-card">Пончик</li>
+</ol>`,
+      css: `.dessert-card {
+  opacity: 0;
+  transform: translateY(0.65rem) scale(0.94);
+  transition: opacity 650ms ease, transform 650ms ease;
+}
+
+.timeline.is-visible .dessert-card {
+  opacity: 1;
+  transform: none;
+}
+
+.dessert-card:nth-child(2) {
+  transition-delay: 180ms;
+}
+
+.dessert-card:nth-child(3) {
+  transition-delay: 360ms;
+}`,
+      js: `const timeline = document.querySelector('.timeline');
+
+const observer = new IntersectionObserver(([entry], observer) => {
+  if (!entry.isIntersecting) return;
+  timeline.classList.add('is-visible');
+  observer.unobserve(entry.target);
+}, { threshold: 0.15 });
+
+observer.observe(timeline);`,
     },
   },
 ];

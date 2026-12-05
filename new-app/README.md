@@ -1,59 +1,111 @@
-# NewApp
+# Animation Collection
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.19.
+Интерактивная коллекция веб-анимаций на Angular. Приложение демонстрирует популярные
+приёмы на CSS и JavaScript для создания анимаций на веб-странице.
 
-## Development server
+Для каждого примера доступны интерактивный preview, объяснение принципа работы и
+отдельные вкладки с HTML, CSS и JavaScript-кодом. Код можно сразу скопировать из интерфейса.
 
-To start a local development server, run:
+## Возможности
 
-```bash
-ng serve
+- Карточки примеров с категориями и краткими описаниями
+- Отдельная страница для каждой анимации
+- Интерактивные демонстрации эффектов
+- Подсветка HTML, CSS и JavaScript-кода
+- Копирование активного фрагмента кода в буфер обмена
+- Состояние «анимация не найдена» для неизвестного URL
+- Адаптивная вёрстка на Bootstrap и SCSS
+
+## Каталог анимаций
+
+| Слаг | Название | Категория |
+| --- | --- | --- |
+| `button-hover` | Плавная анимация кнопки | Интерактивность |
+| `scroll-rotation` | Поворот при прокрутке | Прокрутка |
+| `arrow-wave` | Волна анимированных стрелок | CSS-анимация |
+| `header-scroll` | Компактный хедер при прокрутке | Прокрутка |
+| `mobile-menu` | Выезжающее мобильное меню | Интерактивность |
+| `intersection-observer` | Запуск анимации при появлении в области экрана | Прокрутка |
+| `dessert-stagger` | Постепенное появление десертов | CSS-анимация |
+
+Страницы примеров доступны по адресу:
+
+```text
+/animations/:slug
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Например: `http://localhost:4200/animations/mobile-menu`.
 
-## Code scaffolding
+## Технологии
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+- Angular 21
+- TypeScript 5.9
+- RxJS 7.8
+- SCSS и Bootstrap 5
+- Bootstrap Icons
+- Vitest для unit-тестов
+- ESLint, Stylelint и Prettier
 
-```bash
-ng generate component component-name
-```
+## Требования
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+- Node.js, совместимый с Angular 21
+- npm 10
 
-```bash
-ng generate --help
-```
+## Запуск
 
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+Установите зависимости и запустите сервер разработки:
 
 ```bash
-ng test
+npm install
+npm start
 ```
 
-## Running end-to-end tests
+Приложение будет доступно по адресу `http://localhost:4200/`.
 
-For end-to-end (e2e) testing, run:
+## Команды
 
-```bash
-ng e2e
+| Команда | Назначение |
+| --- | --- |
+| `npm start` | Запуск локального сервера разработки |
+| `npm run build` | Production-сборка в директорию `dist/` |
+| `npm run watch` | Сборка в режиме отслеживания изменений |
+| `npm test` | Запуск unit-тестов через Vitest |
+| `npm run lint` | Проверка TypeScript и Angular-шаблонов |
+| `npm run stylelint` | Проверка SCSS/CSS-файлов |
+| `npm run format:check` | Проверка форматирования Prettier |
+| `npm run format:fix` | Форматирование исходников |
+| `npm run lint:fix` | Исправление форматирования, линтера и стилей |
+| `npx ng deploy` | Публикация сборки через `angular-cli-ghpages` |
+
+## Структура проекта
+
+```text
+src/
+├── app/
+│   ├── components/          # Хедер, hero, превью и другие компоненты
+│   ├── data/
+│   │   └── animations.ts    # Каталог анимаций и пример кода
+│   ├── pages/
+│   │   ├── home/            # Главная страница
+│   │   └── animation-details/ # Страница конкретного примера
+│   ├── app.routes.ts        # Маршруты приложения
+│   └── app.ts               # Корневой компонент
+├── styles.scss              # Глобальные стили
+└── main.ts                  # Точка входа Angular
+public/
+├── fonts/
+└── images/                  # Изображения для демо и интерфейса
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+## Добавление новой анимации
 
-## Additional Resources
+1. Добавьте уникальный `slug`, название, категорию, описание и вид превью в массив
+   `ANIMATIONS` в `src/app/data/animations.ts`.
+2. Добавьте HTML-, CSS- и JavaScript-примеры в поле `code`.
+3. Если для примера нужен новый тип preview, добавьте его в union
+   `AnimationPreviewKind`.
+4. Реализуйте превью в `src/app/components/animation-preview/` и добавьте обработку
+   нового вида в шаблон компонента.
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Неизвестный слаг передаётся на страницу не найденной анимации с ссылкой для возврата
+на главную.

@@ -2,7 +2,7 @@
   @switch (kind()) {
     @case ('button-hover') {
       <button class="shop-button" type="button">Shop now</button>
-      <p class="preview-instruction">Наведи на кнопку/p></p>
+      <p class="preview-instruction">Наведи на кнопку</p>
     }
     @case ('scroll-rotation') {
       <div class="donut-art" [style.transform]="'rotate(' + rotation() + 'deg)'">
@@ -45,14 +45,83 @@
     }
     @case ('mobile-menu') {
       <div class="menu-demo">
-        <button class="menu-toggle" type="button" (click)="isMenuOpen.set(!isMenuOpen())">
-          {{ isMenuOpen() ? 'Закрыть меню' : 'Открыть меню' }}
+        <button
+          class="menu-toggle"
+          type="button"
+          (click)="isMenuOpen.set(!isMenuOpen())"
+          [disabled]="isMenuOpen()"
+        >
+          Открыть меню
         </button>
+        <div
+          class="menu-backdrop"
+          aria-hidden="true"
+          [class.is-open]="isMenuOpen()"
+          (click)="closeMenu()"
+        ></div>
         <nav class="menu-panel" [class.is-open]="isMenuOpen()" aria-label="Preview navigation">
+          <button
+            class="menu-panel-close"
+            type="button"
+            aria-label="Закрыть меню"
+            (click)="closeMenu()"
+          >
+            &times;
+          </button>
           <a href="#preview-home" (click)="$event.preventDefault()">Home</a>
           <a href="#preview-work" (click)="$event.preventDefault()">Our work</a>
           <a href="#preview-contact" (click)="$event.preventDefault()">Contact</a>
         </nav>
+      </div>
+    }
+    @case ('dessert-observer') {
+      <div class="observer-demo">
+        <div
+          #observerViewport
+          class="observer-viewport"
+          aria-label="Прокручиваемая область демо"
+          tabindex="0"
+        >
+          <div class="observer-spacer">
+            <p>Прокрутите вниз до секции</p>
+          </div>
+          <section
+            #observerTarget
+            class="observer-target"
+            [class.is-visible]="isObserverVisible()"
+            aria-label="Появившаяся секция с десертами"
+          >
+            <span class="observer-line" aria-hidden="true"></span>
+            <div class="observer-desserts">
+              <img src="images/cake1.png" alt="" />
+              <img src="images/cake2.png" alt="" />
+              <img src="images/cake3.png" alt="" />
+            </div>
+            <p>Секция попала в область просмотра</p>
+          </section>
+        </div>
+        <button class="preview-button" type="button" (click)="toggleObserverDemo()">
+          {{ isObserverVisible() ? 'Сбросить демо' : 'Показать секцию' }}
+        </button>
+      </div>
+    }
+    @case ('dessert-stagger') {
+      <div class="stagger-demo">
+        <div
+          class="stagger-cards"
+          [class.is-playing]="isDessertPlaying()"
+          [class.is-resetting]="isDessertResetting()"
+        >
+          @for (dessert of dessertCards; track dessert.image) {
+            <figure class="stagger-card">
+              <img [src]="dessert.image" alt="" />
+              <figcaption>{{ dessert.label }}</figcaption>
+            </figure>
+          }
+        </div>
+        <button class="preview-button" type="button" (click)="replayDesserts()">
+          Повторить появление
+        </button>
       </div>
     }
   }
